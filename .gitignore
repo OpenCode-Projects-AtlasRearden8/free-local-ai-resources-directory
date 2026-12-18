@@ -1,12 +1,15 @@
-# Python cache
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-
-# Test artifacts
-.pytest_cache/
 
 # OS artifacts
-.DS_Store
+# Python cache
+# Test artifacts
+*.pyc
+*.pyd
+*.pyo
+.DS_Storenode_modules/
+.Python
+.env
+.env.*
+.pytest_cache/
+.venv/
+__pycache__/
+dist/*.tmp
