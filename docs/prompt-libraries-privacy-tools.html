@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt Libraries Privacy Tools | Free Local AI Resources</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="index.html">Home</a>
+    <span>|</span>
+    <a href="ollama-setup.html">Ollama Setup</a>
+    <span>|</span>
+    <a href="model-directories.html">Model Directories</a>
+    <span>|</span>
+    <a href="prompt-libraries-privacy-tools.html">Prompt Libraries &amp; Privacy Tools</a>
+  </nav>
+</header>
+<main>
+<h1 id="free-prompt-libraries-and-privacy-focused-local-ai-tools">Free Prompt Libraries and Privacy-Focused Local AI Tools</h1>
+<p>Good prompts and privacy-respecting tools are essential for getting useful results from local AI. This guide catalogs free prompt libraries, privacy-first interfaces, and utilities that work entirely offline or with local-only models. No paid tiers, no trialware, no mandatory accounts.</p>
+<h2 id="part-1-free-prompt-libraries">Part 1: Free Prompt Libraries</h2>
+<p>A prompt library is a curated collection of prompt templates you can reuse for common tasks—writing, coding, summarization, brainstorming, and more. These libraries are free to copy, modify, and use with any local model.</p>
+<h3 id="awesome-llm-prompts-httpsgithubcomfawesome-chatgpt-prompts">Awesome LLM Prompts (https://github.com/f/awesome-chatgpt-prompts)</h3>
+<p>One of the oldest and most widely used prompt collections. Originally built for ChatGPT but works perfectly with local models. Categories include:</p>
+<ul>
+<li><strong>Act as</strong> prompts (e.g., "Act as a Linux terminal," "Act as a travel guide")</li>
+<li><strong>Writing</strong> (essays, emails, stories, resumes)</li>
+<li><strong>Coding</strong> (debugging, code review, SQL generation)</li>
+<li><strong>Analysis</strong> (data analysis, logical reasoning, math)</li>
+</ul>
+<p>All prompts are in a single Markdown file you can read directly on GitHub or clone:</p>
+<pre><code class="language-bash">git clone https://github.com/f/awesome-chatgpt-prompts.git
+</code></pre>
+<h3 id="prompt-engineering-guide-httpsgithubcomdair-aiprompt-engineering-guide">Prompt Engineering Guide (https://github.com/dair-ai/Prompt-Engineering-Guide)</h3>
+<p>Maintained by DAIR.AI, this is the most comprehensive free guide to prompt engineering. It covers:</p>
+<ul>
+<li>Zero-shot, few-shot, and chain-of-thought prompting</li>
+<li>Self-consistency and knowledge generation</li>
+<li>Retrieval-augmented generation (RAG) patterns</li>
+<li>Model-specific prompting tips</li>
+</ul>
+<p>Contains ready-to-use prompt templates for every major technique. Clone it:</p>
+<pre><code class="language-bash">git clone https://github.com/dair-ai/Prompt-Engineering-Guide.git
+</code></pre>
+<h3 id="promptlab-httpsgithubcomanurag-hazrapromptlab">PromptLab (https://github.com/Anurag-hazra/PromptLab)</h3>
+<p>A self-hosted prompt management tool you can run locally. Store, version, and test prompts against your local models without sending data to any cloud service.</p>
+<p>Features:
+- Prompt versioning
+- A/B testing prompts side by side
+- Variable templating (e.g., <code>{{name}}</code>, <code>{{topic}}</code>)
+- Export prompts as JSON or Markdown</p>
+<p>Install with Docker:</p>
+<pre><code class="language-bash">docker run -d -p 3000:3000 --name promptlab anuraghazra/promptlab:latest
+</code></pre>
+<p>Or build from source:</p>
+<pre><code class="language-bash">git clone https://github.com/Anurag-hazra/PromptLab.git
+cd PromptLab
+npm install
+npm run dev
+</code></pre>
+<h3 id="promptify-httpsgithubcompromptifypromptify">Promptify (https://github.com/promptify/promptify)</h3>
+<p>A Python library for prompt management and generation. Works entirely offline. Install:</p>
+<pre><code class="language-bash">pip install promptify
+</code></pre>
+<h3 id="local-prompt-collections-you-can-copy-today">Local Prompt Collections You Can Copy Today</h3>
+<p>Here are proven prompt templates for common tasks, ready to paste into any local chat interface:</p>
+<p><strong>Email writing:</strong></p>
+<pre><code>Write a professional but warm email to [RECIPIENT] about [TOPIC]. Keep it under 150 words. Use a friendly tone. Include a clear call to action.
+</code></pre>
+<p><strong>Meeting notes summary:</strong></p>
+<pre><code>Summarize these meeting notes into: (1) key decisions made, (2) action items with owners, (3) next meeting date and agenda. Notes: [PASTE NOTES HERE]
+</code></pre>
+<p><strong>Code review:</strong></p>
+<pre><code>Review this code for bugs, security issues, and readability. Suggest specific improvements with line references. Code: [PASTE CODE HERE]
+</code></pre>
+<p><strong>Book chapter outline:</strong></p>
+<pre><code>Create a detailed chapter outline for a nonfiction book about [TOPIC] aimed at [AUDIENCE]. Include 8-12 chapters with 3-5 subtopics each.
+</code></pre>
+<p><strong>ADHD-friendly task breakdown:</strong></p>
+<pre><code>Break this task into the smallest possible steps: [TASK]. For each step, estimate time (5-30 minutes) and suggest the very first physical action to take.
+</code></pre>
+<p><strong>Nurse-shift handoff (education only, not medical advice):</strong></p>
+<pre><code>Create a structured shift handoff template for a medical-surgical unit. Include patient status, pending tasks, medication changes, and safety concerns. Keep language professional and concise.
+</code></pre>
+<h3 id="creating-your-own-prompt-library">Creating Your Own Prompt Library</h3>
+<p>Create a <code>prompts/</code> folder in your projects. Store each prompt as a separate Markdown file:</p>
+<pre><code>prompts/
+  email-writing.md
+  code-review.md
+  meeting-summary.md
+  book-outline.md
+</code></pre>
+<p>Use a text editor with template support (VS Code, Vim, Neovim, Obsidian) to quickly insert variables like <code>{{topic}}</code> or <code>{{recipient}}</code>.</p>
+<h2 id="part-2-privacy-focused-local-ai-interfaces">Part 2: Privacy-Focused Local AI Interfaces</h2>
+<p>These tools run entirely on your computer. No cloud calls, no accounts, no data leaving your machine.</p>
+<h3 id="lm-studio-httpslmstudioai">LM Studio (https://lmstudio.ai)</h3>
+<p>A desktop app for macOS, Windows, and Linux that lets you discover, download, and run GGUF models through a beautiful chat interface.</p>
+<p><strong>Privacy features:</strong>
+- Models download directly to your computer
+- All inference runs locally
+- No telemetry without explicit opt-in
+- No account required
+- Works completely offline after download</p>
+<p><strong>Download:</strong> https://lmstudio.ai/download</p>
+<p><strong>Usage:</strong> Drag and drop a GGUF file into LM Studio, or browse the built-in model library and click download. Start chatting immediately.</p>
+<h3 id="jan-httpsjanai">Jan (https://jan.ai)</h3>
+<p>An open-source, local-first alternative to LM Studio. Runs models via llama.cpp or Ollama backend. Fully offline capable.</p>
+<p><strong>Privacy features:</strong>
+- Fully open source (AGPLv3)
+- All data stored locally in SQLite
+- No cloud dependencies
+- Can be air-gapped after installation</p>
+<p><strong>Install:</strong></p>
+<pre><code class="language-bash"># macOS
+brew install --cask jan
+
+# Linux (AppImage)
+wget https://github.com/janhq/jan/releases/latest/download/jan.AppImage
+chmod +x jan.AppImage
+./jan.AppImage
+</code></pre>
+<h3 id="enchanted-httpsenchantedappcom">Enchanted (https://enchantedapp.com)</h3>
+<p>A native macOS and iOS app for local AI. Connects to Ollama, LM Studio, or runs models directly via llama.cpp.</p>
+<p><strong>Privacy features:</strong>
+- Native macOS (no Electron overhead)
+- Local model storage
+- iCloud sync is optional and encrypted
+- Open source</p>
+<p><strong>Download:</strong> Mac App Store or direct from website</p>
+<h3 id="msty-httpsmstyapp">Msty (https://msty.app)</h3>
+<p>A cross-platform desktop app that connects to local models (Ollama, LM Studio, llama.cpp) and optionally cloud models. The local-only mode is fully free.</p>
+<p><strong>Privacy features:</strong>
+- Local-first architecture
+- No account required for local models
+- Conversations stored locally
+- Can disable all network access</p>
+<p><strong>Download:</strong> https://msty.app</p>
+<h3 id="anythingllm-httpsanythingllmcom">AnythingLLM (https://anythingllm.com)</h3>
+<p>A desktop and server application for local AI with document support. Connects to Ollama, LM Studio, or other local backends. Includes a built-in document viewer and RAG.</p>
+<p><strong>Privacy features:</strong>
+- All processing local when using Ollama backend
+- Documents never leave your machine
+- Open source core
+- No account required</p>
+<p><strong>Install:</strong></p>
+<pre><code class="language-bash"># Download from https://anythingllm.com/download
+# Or use Docker
+docker run -d -p 3001:3001 --name anythingllm mintplexlabs/anythingllm:latest
+</code></pre>
+<h3 id="olivaw-httpsgithubcomolivaw-aiolivaw">Olivaw (https://github.com/olivaw-ai/olivaw)</h3>
+<p>A minimal, privacy-focused local AI chat interface. Single binary, no dependencies, runs in terminal or as a simple web UI.</p>
+<pre><code class="language-bash"># Build from source
+git clone https://github.com/olivaw-ai/olivaw.git
+cd olivaw
+cargo build --release
+./target/release/olivaw
+</code></pre>
+<h2 id="part-3-privacy-focused-utilities">Part 3: Privacy-Focused Utilities</h2>
+<h3 id="privategpt-httpsgithubcomimartinezprivategpt">PrivateGPT (https://github.com/imartinez/privategpt)</h3>
+<p>Ask questions about your documents without sending them to any cloud service. Uses local embeddings and a local LLM via Ollama or llama.cpp.</p>
+<pre><code class="language-bash">pip install privategpt
+privategpt ingest ./my-documents/
+privategpt chat
+</code></pre>
+<p>All processing happens on your machine. Your documents never leave your computer.</p>
+<h3 id="ollama-covered-in-separate-guide">Ollama (Covered in separate guide)</h3>
+<p>Ollama is itself a privacy-focused tool. All models run locally. No cloud calls.</p>
+<h3 id="localai-httpslocalaiio">LocalAI (https://localai.io)</h3>
+<p>A drop-in replacement for the OpenAI API that runs entirely locally. Point any OpenAI-compatible tool at <code>http://localhost:8080</code> and it routes to your local models.</p>
+<pre><code class="language-bash">docker run -d -p 8080:8080 --name localai -v ~/.localai/models:/models localai/localai:latest
+</code></pre>
+<p>Then configure your tools to use <code>http://localhost:8080/v1</code> as the API base with any dummy API key.</p>
+<h3 id="whispercpp-httpsgithubcomggerganovwhispercpp">Whisper.cpp (https://github.com/ggerganov/whisper.cpp)</h3>
+<p>Run speech-to-text entirely offline. Transcribe audio files or microphone input without sending audio to any cloud service.</p>
+<pre><code class="language-bash">git clone https://github.com/ggerganov/whisper.cpp.git
+cd whisper.cpp
+make
+./main -m models/ggml-base.en.bin -f audio.wav
+</code></pre>
+<p>Models range from tiny (~39 MB) to large (~3 GB). All free, all local.</p>
+<h3 id="piper-tts-httpsgithubcomrhasspypiper">Piper TTS (https://github.com/rhasspy/piper)</h3>
+<p>High-quality, local text-to-speech. Generate audio files from text without any cloud API.</p>
+<pre><code class="language-bash">pip install piper-tts
+echo &quot;Hello, this is a test.&quot; | piper --model en_US-lessac-medium.onnx --output_file test.wav
+</code></pre>
+<h3 id="coqui-tts-alternative">Coqui TTS (Alternative)</h3>
+<p>Another open-source TTS option. Check the license on each model before commercial use.</p>
+<h2 id="part-4-recommended-starter-stack">Part 4: Recommended Starter Stack</h2>
+<p>For a beginner on a budget, install these five free tools. Everything runs locally. Nothing costs money.</p>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Tool</th>
+<th>Download Size</th>
+<th>RAM Needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model runner</td>
+<td>Ollama</td>
+<td>~100 MB</td>
+<td>4 GB idle</td>
+</tr>
+<tr>
+<td>Chat interface</td>
+<td>LM Studio or Jan</td>
+<td>~200 MB</td>
+<td>4 GB idle</td>
+</tr>
+<tr>
+<td>Small model</td>
+<td>Qwen2.5-1.5B GGUF</td>
+<td>~0.9 GB</td>
+<td>2 GB</td>
+</tr>
+<tr>
+<td>Medium model</td>
+<td>Qwen2.5-7B GGUF</td>
+<td>~4.2 GB</td>
+<td>6 GB</td>
+</tr>
+<tr>
+<td>Speech-to-text</td>
+<td>Whisper.cpp base</td>
+<td>~150 MB</td>
+<td>1 GB</td>
+</tr>
+<tr>
+<td>Text-to-speech</td>
+<td>Piper</td>
+<td>~50 MB</td>
+<td>0.5 GB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Quick start commands:</strong></p>
+<pre><code class="language-bash"># 1. Install Ollama
+curl -fsSL https://ollama.com/install.sh | sh
+
+# 2. Pull a model
+ollama pull qwen2.5:1.5b
+
+# 3. Chat
+ollama run qwen2.5:1.5b
+
+# 4. Install Jan for a GUI
+# Download from jan.ai
+
+# 5. Try a prompt from the library
+# Copy any prompt from awesome-chatgpt-prompts
+</code></pre>
+<h2 id="part-5-privacy-checklist">Part 5: Privacy Checklist</h2>
+<p>Before using any AI tool, verify:</p>
+<ul>
+<li>[ ] Does it require an account? (Avoid if possible)</li>
+<li>[ ] Does it send data to a cloud server? (Check settings)</li>
+<li>[ ] Can it work offline? (Test by disconnecting internet)</li>
+<li>[ ] Where are conversations stored? (Should be local files)</li>
+<li>[ ] Is the source code available? (Open source preferred)</li>
+<li>[ ] Are models downloaded to your machine? (Not streamed)</li>
+<li>[ ] Can you delete all data locally? (Yes, delete the folder)</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>You do not need paid subscriptions or cloud accounts to use AI effectively. Combine Ollama or LM Studio for models, LM Studio or Jan for chat, awesome-chatgpt-prompts or Prompt-Engineering-Guide for prompts, and Whisper.cpp or Piper for voice. Everything listed here is free, open, and privacy-respecting. Download once, use forever.</p>
+</main>
+<footer>
+  <p>&copy; 2026 Asdale Dynamics, LLC. All resources listed are genuinely free&mdash;no paid tiers, no trialware.</p>
+</footer>
+</body>
+</html>

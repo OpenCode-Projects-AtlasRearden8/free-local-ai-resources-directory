@@ -1,0 +1,6 @@
+Problem: For people exploring local AI on a budget (e.g., a hobbyist wanting to set up Ollama on a refurbished laptop to run Llama 3 locally), finding reliable, up-to-date genuinely-free resources is extremely difficult because most directories include paid tiers, trialware, or non-local services.
+Who: Hobbyists, developers, and students exploring local large language models on limited budgets, particularly in regions where paid AI services are cost-prohibitive or privacy-conscious users avoiding cloud APIs.
+Today: They cope by searching scattered Reddit threads, GitHub repo readmes, and forum posts, or by paying for $200+ courses - which is time-consuming, often leads to broken or outdated setups, and excludes those who can't afford course fees.
+Alternatives: (1) 'Awesome-LLM' GitHub collections - these include many paid/tiered resources and aren't filtered for truly free local tools; (2) YouTube tutorials - inconsistent quality, often promote paid services, and lack organized resource directories.
+Why this wins: A curated, quality-filtered directory of only genuinely free local AI resources (models, prompt libraries, Ollama setup guides, privacy-focused tools, GGUF collections), organized for quick discovery, with no paid tier clutter and regular maintenance to keep links working.
+VERDICT: BUILD

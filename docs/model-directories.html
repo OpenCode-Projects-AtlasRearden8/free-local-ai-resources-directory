@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model Directories | Free Local AI Resources</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="index.html">Home</a>
+    <span>|</span>
+    <a href="ollama-setup.html">Ollama Setup</a>
+    <span>|</span>
+    <a href="model-directories.html">Model Directories</a>
+    <span>|</span>
+    <a href="prompt-libraries-privacy-tools.html">Prompt Libraries &amp; Privacy Tools</a>
+  </nav>
+</header>
+<main>
+<h1 id="free-model-directories-and-gguf-collections">Free Model Directories and GGUF Collections</h1>
+<p>Finding genuinely free, high-quality local AI models can be frustrating. Many "free" lists include models that require paid licenses for commercial use, or they link to services that charge for access. This guide catalogs the best truly free model directories and GGUF collections—every resource here is free to download, free to run locally, and free to use commercially unless explicitly noted.</p>
+<h2 id="what-is-gguf">What Is GGUF?</h2>
+<p>GGUF (GPT-Generated Unified Format) is the standard file format for quantized local LLM models. Quantization compresses a model's weights from 16-bit or 32-bit floating point numbers down to 4-bit, 8-bit, or even lower precision. This drastically reduces file size and memory requirements with minimal quality loss.</p>
+<p>For example, a 7B parameter model at 16-bit precision takes ~14 GB. The same model quantized to 4-bit (Q4_K_M) takes ~4 GB and runs on 8 GB RAM.</p>
+<p>GGUF files are single-file, self-contained, and work with:
+- <strong>llama.cpp</strong> (the original C++ inference engine)
+- <strong>Ollama</strong> (imports GGUF via Modelfiles)
+- <strong>LM Studio</strong> (drag-and-drop GGUF loading)
+- <strong>KoboldCPP</strong> (web UI for local models)
+- <strong>Text Generation WebUI</strong> (popular Gradio interface)</p>
+<p>Every directory below provides direct GGUF downloads with no account required.</p>
+<h2 id="hugging-face-the-primary-source">Hugging Face: The Primary Source</h2>
+<p>Hugging Face (huggingface.co) hosts the vast majority of free, open-license LLMs. The key is knowing how to filter for genuinely free models.</p>
+<h3 id="how-to-search-on-hugging-face">How to Search on Hugging Face</h3>
+<ol>
+<li>Go to https://huggingface.co/models</li>
+<li>Click "Libraries" → select "GGUF"</li>
+<li>Click "License" → select "apache-2.0", "mit", "bsd-3-clause", "cc-by-4.0", or "other" (then check each model's license manually)</li>
+<li>Sort by "Downloads" or "Likes" to find popular, well-tested models</li>
+</ol>
+<h3 id="top-free-model-publishers-on-hugging-face">Top Free Model Publishers on Hugging Face</h3>
+<p><strong>TheBloke</strong> (https://huggingface.co/TheBloke) — Historically the largest GGUF publisher. Provides quantized versions (Q2_K through Q8_0) of almost every major open model. All free, Apache 2.0 or MIT licensed. Note: TheBloke has reduced activity recently; check for newer models elsewhere.</p>
+<p><strong>QuantFactory</strong> (https://huggingface.co/QuantFactory) — Active publisher with high-quality GGUF quantizations of newer models like Qwen2.5, Llama 3.2, Nemotron 3 Ultra. Uses modern quantization methods (IQ, K-quants). Free licenses.</p>
+<p><strong>bartowski</strong> (https://huggingface.co/bartowski) — Excellent GGUF quantizations with detailed benchmarking notes. Focuses on recent releases. Free licenses.</p>
+<p><strong>unsloth</strong> (https://huggingface.co/unsloth) — Optimized GGUF and other formats from the Unsloth fine-tuning team. Often faster inference. Free licenses.</p>
+<p><strong>NVIDIA</strong> (https://huggingface.co/nvidia) — Official Nemotron, Nemotron 3 Ultra, and other NVIDIA models. Free for commercial use under NVIDIA's license (check each model card).</p>
+<p><strong>MistralAI</strong> (https://huggingface.co/MistralAI) — Official Mistral models (Mistral 7B, Mixtral 8x7B, Mistral Nemo). Apache 2.0 license.</p>
+<p><strong>Qwen</strong> (https://huggingface.co/Qwen) — Alibaba's Qwen models (Qwen2.5, Qwen2, Qwen1.5). Apache 2.0 license.</p>
+<p><strong>Google</strong> (https://huggingface.co/google) — Gemma, Gemma 2, PaliGemma models. Gemma license (free for commercial use with attribution).</p>
+<p><strong>Microsoft</strong> (https://huggingface.co/microsoft) — Phi-3, Phi-3.5, Orca models. MIT license.</p>
+<p><strong>AllenAI</strong> (https://huggingface.co/allenai) — OLMo, OLMoE, Tulu models. Apache 2.0 or similar permissive licenses.</p>
+<h3 id="direct-gguf-search-links">Direct GGUF Search Links</h3>
+<p>Pre-filtered searches you can bookmark:</p>
+<ul>
+<li>All GGUF models, sorted by downloads: https://huggingface.co/models?library=gguf&amp;sort=downloads</li>
+<li>Apache 2.0 licensed GGUF: https://huggingface.co/models?library=gguf&amp;license=apache-2.0&amp;sort=downloads</li>
+<li>MIT licensed GGUF: https://huggingface.co/models?library=gguf&amp;license=mit&amp;sort=downloads</li>
+<li>Under 4 GB (for 8 GB RAM): https://huggingface.co/models?library=gguf&amp;sort=downloads&amp;search=0.5b+OR+1b+OR+1.5b+OR+2b+OR+3b</li>
+<li>Under 8 GB (for 16 GB RAM): https://huggingface.co/models?library=gguf&amp;sort=downloads&amp;search=7b+OR+8b</li>
+</ul>
+<h2 id="gguf-specific-directories">GGUF-Specific Directories</h2>
+<p>These sites curate GGUF models specifically, often with comparison tables and hardware recommendations.</p>
+<h3 id="ggufmyid-httpsggufmyid">GGUF.my.id (https://gguf.my.id)</h3>
+<p>A clean, searchable directory of GGUF models with size, quantization, and license info. Filters by model family, size, quantization method, and license. No ads, no tracking, completely free.</p>
+<p>Features:
+- Direct download links to Hugging Face
+- Quantization comparison (Q4_K_M vs Q5_K_M vs IQ4_XS, etc.)
+- VRAM/RAM requirements per quantization
+- License badges on each model card</p>
+<h3 id="lm-studio-model-directory-httpslmstudioaimodels">LM Studio Model Directory (https://lmstudio.ai/models)</h3>
+<p>LM Studio's built-in model browser is also accessible via web. Shows GGUF models with one-click download into LM Studio. Filters by "runs on my hardware" based on your detected RAM.</p>
+<h3 id="koboldcpp-model-list-httpsgithubcomlostruinskoboldcppblobmastermodel_listjson">KoboldCPP Model List (https://github.com/LostRuins/koboldcpp/blob/master/model_list.json)</h3>
+<p>A JSON file listing hundreds of tested GGUF models with recommended settings for KoboldCPP. Includes context size, rope scaling, and prompt template info. Update periodically.</p>
+<h3 id="awesome-local-llms-httpsgithubcomggml-orgawesome-gguf">Awesome-Local-LLMs (https://github.com/ggml-org/awesome-gguf)</h3>
+<p>The official GGML organization's curated list of GGUF resources. Includes model collections, quantization guides, and tooling. High signal, low noise.</p>
+<h2 id="specialized-model-collections">Specialized Model Collections</h2>
+<h3 id="small-models-for-low-end-hardware-4-gb">Small Models for Low-End Hardware (&lt; 4 GB)</h3>
+<p>Models that run on 8 GB RAM machines with headroom for the OS.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Size (Q4_K_M)</th>
+<th>License</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen2.5-0.5B</td>
+<td>~0.4 GB</td>
+<td>Apache 2.0</td>
+<td>Ultra-fast, basic chat, coding help</td>
+</tr>
+<tr>
+<td>Qwen2.5-1.5B</td>
+<td>~0.9 GB</td>
+<td>Apache 2.0</td>
+<td>Strong reasoning for size, multilingual</td>
+</tr>
+<tr>
+<td>SmolLM2-1.7B</td>
+<td>~1.0 GB</td>
+<td>Apache 2.0</td>
+<td>Excellent benchmark scores, very fast</td>
+</tr>
+<tr>
+<td>Gemma 2-2B</td>
+<td>~1.6 GB</td>
+<td>Gemma</td>
+<td>Strong general knowledge, safety tuned</td>
+</tr>
+<tr>
+<td>Phi-3.5-mini</td>
+<td>~2.3 GB</td>
+<td>MIT</td>
+<td>Microsoft's best small model, long context</td>
+</tr>
+<tr>
+<td>Llama 3.2-3B</td>
+<td>~2.0 GB</td>
+<td>Llama 3.2 Community</td>
+<td>Meta's latest small model, tool calling</td>
+</tr>
+</tbody>
+</table>
+<h3 id="medium-models-for-16-gb-ram-4-8-gb-quantized">Medium Models for 16 GB RAM (4-8 GB quantized)</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Size (Q4_K_M)</th>
+<th>License</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen2.5-7B</td>
+<td>~4.2 GB</td>
+<td>Apache 2.0</td>
+<td>Best all-rounder under 7B, coding, reasoning</td>
+</tr>
+<tr>
+<td>Llama 3.1-8B</td>
+<td>~4.7 GB</td>
+<td>Llama 3.1 Community</td>
+<td>Meta's flagship open model, very capable</td>
+</tr>
+<tr>
+<td>Mistral Nemo 12B</td>
+<td>~7.1 GB</td>
+<td>Apache 2.0</td>
+<td>128k context, strong multilingual</td>
+</tr>
+<tr>
+<td>Nemotron 3 Ultra 8B</td>
+<td>~4.7 GB</td>
+<td>NVIDIA</td>
+<td>High benchmark scores, commercial-friendly</td>
+</tr>
+<tr>
+<td>Phi-3.5-medium</td>
+<td>~8.5 GB</td>
+<td>MIT</td>
+<td>Strong reasoning, but larger</td>
+</tr>
+</tbody>
+</table>
+<h3 id="large-models-for-24-32-gb-ram-8-16-gb-quantized">Large Models for 24-32 GB RAM (8-16 GB quantized)</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Size (Q4_K_M)</th>
+<th>License</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen2.5-14B</td>
+<td>~8.5 GB</td>
+<td>Apache 2.0</td>
+<td>Near-frontier quality, excellent coding</td>
+</tr>
+<tr>
+<td>Llama 3.1-70B (Q4)</td>
+<td>~39 GB</td>
+<td>Llama 3.1 Community</td>
+<td>Too big for most local; use Q3 or offload</td>
+</tr>
+<tr>
+<td>Nemotron 4 340B (Q4)</td>
+<td>~190 GB</td>
+<td>NVIDIA</td>
+<td>Not practical locally; listed for completeness</td>
+</tr>
+</tbody>
+</table>
+<h3 id="specialized-models">Specialized Models</h3>
+<p><strong>Code-focused:</strong>
+- CodeQwen1.5-7B (Apache 2.0) — Strong code generation
+- DeepSeek-Coder-V2 (various sizes, check license) — Top-tier coding
+- StarCoder2 (3B/7B/15B, BigCode license) — Code completion</p>
+<p><strong>Multilingual:</strong>
+- Qwen2.5 (all sizes) — 29+ languages
+- Mistral Nemo — 100+ languages
+- Aya 23 (8B/35B, CC-BY-4.0) — 23 languages, Cohere</p>
+<p><strong>Reasoning/Chain-of-Thought:</strong>
+- QwQ-32B (Apache 2.0) — Qwen with reasoning traces
+- Nemotron 3 Ultra — Strong reasoning benchmarks
+- OLMoE (Mixture of Experts) — Efficient large model</p>
+<h2 id="how-to-download-gguf-files-directly">How to Download GGUF Files Directly</h2>
+<h3 id="using-huggingface-cli-python">Using huggingface-cli (Python)</h3>
+<pre><code class="language-bash">pip install huggingface_hub
+huggingface-cli download Qwen/Qwen2.5-7B-Instruct-GGUF qwen2.5-7b-instruct-q4_k_m.gguf --local-dir ./models
+</code></pre>
+<h3 id="using-wgetcurl-direct-links">Using wget/curl (Direct Links)</h3>
+<p>On any model page, click the file you want, then "Copy download link." Use with wget:</p>
+<pre><code class="language-bash">wget -O qwen2.5-7b-q4_k_m.gguf &quot;https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/resolve/main/qwen2.5-7b-instruct-q4_k_m.gguf&quot;
+</code></pre>
+<h3 id="using-aria2c-faster-resumable">Using aria2c (Faster, Resumable)</h3>
+<pre><code class="language-bash">aria2c -x 16 -s 16 -o qwen2.5-7b-q4_k_m.gguf &quot;https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/resolve/main/qwen2.5-7b-instruct-q4_k_m.gguf&quot;
+</code></pre>
+<h2 id="importing-gguf-into-ollama">Importing GGUF into Ollama</h2>
+<p>Ollama can run any GGUF file via a Modelfile.</p>
+<ol>
+<li>Download the GGUF file to a known location (e.g., <code>~/models/qwen2.5-7b-q4_k_m.gguf</code>)</li>
+<li>Create a Modelfile:</li>
+</ol>
+<pre><code class="language-modelfile">FROM ./models/qwen2.5-7b-q4_k_m.gguf
+TEMPLATE &quot;{{ .System }}{{ .Prompt }}&quot;
+PARAMETER stop &quot;&lt;|im_end|&gt;&quot;
+</code></pre>
+<ol>
+<li>Create and run:</li>
+</ol>
+<pre><code class="language-bash">ollama create qwen2.5-7b-local -f Modelfile
+ollama run qwen2.5-7b-local
+</code></pre>
+<h2 id="license-quick-reference">License Quick Reference</h2>
+<table>
+<thead>
+<tr>
+<th>License</th>
+<th>Commercial Use</th>
+<th>Modification</th>
+<th>Distribution</th>
+<th>Attribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apache 2.0</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>MIT</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>BSD-3-Clause</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>CC-BY-4.0</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Llama 3.x Community</td>
+<td>Yes*</td>
+<td>Yes*</td>
+<td>Yes*</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Gemma</td>
+<td>Yes*</td>
+<td>Yes*</td>
+<td>Yes*</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>NVIDIA (Nemotron)</td>
+<td>Yes*</td>
+<td>Yes*</td>
+<td>Yes*</td>
+<td>Required</td>
+</tr>
+</tbody>
+</table>
+<p>*Check each model card for specific restrictions (e.g., Llama 3.x prohibits use to improve other LLMs).</p>
+<h2 id="keeping-your-collection-updated">Keeping Your Collection Updated</h2>
+<p>Model quality improves monthly. Bookmark these update sources:</p>
+<ul>
+<li><strong>TheBloke's Hugging Face</strong> — Check "Files and versions" for new quantizations</li>
+<li><strong>QuantFactory</strong> — Actively publishes new models weekly</li>
+<li><strong>r/LocalLLaMA</strong> (Reddit) — Community discusses new releases daily</li>
+<li><strong>Hugging Face Trending</strong> — Filter by GGUF library</li>
+<li><strong>GGUF.my.id "New" sort</strong> — See recently added models</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<p>Start with Hugging Face's GGUF-filtered search. Use publishers like QuantFactory, bartowski, and official org accounts (Qwen, MistralAI, Google, Microsoft) for the most reliable, up-to-date quantizations. For hardware-constrained setups, stick to models under 4 GB quantized (Qwen2.5-1.5B, Phi-3.5-mini, Gemma 2-2B). All resources listed here are free to download, free to run locally, and free for commercial use under their respective licenses.</p>
+</main>
+<footer>
+  <p>&copy; 2026 Asdale Dynamics, LLC. All resources listed are genuinely free&mdash;no paid tiers, no trialware.</p>
+</footer>
+</body>
+</html>
